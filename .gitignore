@@ -1,0 +1,6 @@
+bin/
+obj/
+logs/
+exports/
+*.db
+.vs/
