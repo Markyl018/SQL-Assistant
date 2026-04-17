@@ -63,7 +63,8 @@ try
 		promptBuilder,
 		sqlValidator,
 		historyStore,
-		options.Security);
+		options.Security,
+		options.LLM.EnableHeuristicFallback);
 
 	var tui = new TuiController(processor, options);
 	await tui.RunAsync(CancellationToken.None);

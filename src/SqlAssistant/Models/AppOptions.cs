@@ -21,6 +21,8 @@ public sealed class LlmOptions
     public string Model { get; set; } = "gpt-4o";
     public int MaxTokens { get; set; } = 500;
     public double Temperature { get; set; } = 0.1;
+    public int RequestTimeoutSeconds { get; set; } = 40;
+    public bool EnableHeuristicFallback { get; set; } = false;
     public string? Endpoint { get; set; }
 }
 

@@ -77,6 +77,11 @@ Ready for commands. Type [green]/help[/]
             return;
         }
 
+        if (!string.IsNullOrWhiteSpace(outcome.Message))
+        {
+            AnsiConsole.MarkupLine($"[grey]{outcome.Message.EscapeMarkup()}[/]");
+        }
+
         RenderResult(outcome.Result);
     }
 
