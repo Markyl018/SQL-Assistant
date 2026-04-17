@@ -25,14 +25,46 @@
 1. Настройте `appsettings.json`:
    - `Database.Provider`: `SqlServer` | `PostgreSql` | `Sqlite`
    - `Database.ConnectionString`
-   - `LLM.Provider`: `OpenAI`
-   - `LLM.ApiKey`: например `ENV:OPENAI_API_KEY`
+   - `LLM.Provider`: `OpenAI` | `Ollama`
+   - `LLM.ApiKey`: нужен только для `OpenAI` (для `Ollama` не используется)
 2. Установите переменную окружения (если используется):
    - PowerShell: `setx OPENAI_API_KEY "<your-key>"`
 3. Соберите и запустите:
 
 ```bash
 dotnet build
+dotnet run
+```
+
+## Актуальный запуск (текущая конфигурация)
+
+Сейчас проект настроен на локальный запуск через `Ollama` и модель `qwen3.5:latest`.
+
+Текущие значения в `appsettings.json`:
+
+- `Database.Provider`: `Sqlite`
+- `Database.ConnectionString`: `Data Source=demo-smoke.db`
+- `LLM.Provider`: `Ollama`
+- `LLM.Model`: `qwen3.5:latest`
+- `LLM.Endpoint`: `http://localhost:11434/`
+
+Порядок запуска:
+
+1. Поднимите Ollama:
+
+```bash
+ollama serve
+```
+
+2. Убедитесь, что модель установлена:
+
+```bash
+ollama list
+```
+
+3. Запустите приложение:
+
+```bash
 dotnet run
 ```
 
@@ -47,7 +79,7 @@ ollama serve
 2. Скачайте модель (пример):
 
 ```bash
-ollama pull qwen2.5-coder:7b
+ollama pull qwen3.5:latest
 ```
 
 3. Настройте `appsettings.json`:
@@ -55,7 +87,7 @@ ollama pull qwen2.5-coder:7b
 ```json
 "LLM": {
    "Provider": "Ollama",
-   "Model": "qwen2.5-coder:7b",
+   "Model": "qwen3.5:latest",
    "Endpoint": "http://localhost:11434/",
    "MaxTokens": 500,
    "Temperature": 0.1
